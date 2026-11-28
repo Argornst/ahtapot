@@ -1,0 +1,114 @@
+body {
+  background: #000;
+}
+
+.cap-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cap-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.cap-dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.28);
+  pointer-events: none;
+}
+
+.cap-guide-x,
+.cap-guide-y {
+  position: absolute;
+  pointer-events: none;
+  background: rgb(255 255 255 / 0.55);
+  mix-blend-mode: difference;
+}
+.cap-guide-x {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.cap-guide-y {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+/* Seçilen alan aydınlık kalır, dışı kararır. */
+.cap-sel {
+  position: absolute;
+  pointer-events: none;
+  outline: 1.5px solid white;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 0 0 100vmax rgb(0 0 0 / 0.45);
+}
+
+.cap-size {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  background: rgb(20 22 30 / 0.85);
+  white-space: nowrap;
+}
+.cap-sel.window {
+  outline: 2.5px solid #f2bb3d;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    0 0 0 100vmax rgb(0 0 0 / 0.4);
+}
+.cap-dim.full {
+  outline: 3px solid #f2bb3d;
+  outline-offset: -3px;
+}
+.cap-title {
+  display: inline-block;
+  max-width: 340px;
+  margin-right: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.cap-size.inside {
+  bottom: auto;
+  top: 6px;
+  left: 6px;
+}
+
+.cap-hint {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.85);
+  background: rgb(20 22 30 / 0.82);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.cap-hint b {
+  color: white;
+  font-weight: 650;
+}

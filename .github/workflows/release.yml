@@ -1,0 +1,85 @@
+# Yeni sürüm yayınlama. package.json'daki sürüm değişip main'e gönderilince (ya da "v3.2.1" gibi bir etiket
+# gönderilince, ya da Actions sekmesinden elle) Windows'ta derler, kurulumu GitHub Releases'a yükler.
+# Sürüm önce taslak olarak açılır, dosyaların hepsi yüklenince yayımlanır; yarım sürüm hiç görünmez.
+# O sürüm eksiksiz yayındaysa hiçbir şey yapmaz; yarım kalmış ya da etiketi main'in geçmişinde olmayan
+# (geçmiş yeniden yazılmış) bir sürüm bulursa silip baştan kurar.
+# Kurulu uygulamalar güncellemeyi buradan alır.
+name: Sürüm yayınla
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths: ['package.json', '.github/workflows/release.yml', '.github/notlar/**']
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Sürüm denetimi
+        id: v
+        shell: bash
+        run: |
+          v=$(node -p "require('./package.json').version")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "v$v" != "${GITHUB_REF_NAME}" ]; then
+            echo "package.json sürümü ($v) etiketle (${GITHUB_REF_NAME}) aynı değil"; exit 1
+          fi
+          if gh release view "v$v" >/dev/null 2>&1; then
+            draft=$(gh release view "v$v" --json isDraft -q .isDraft)
+            tag=$(git ls-remote origin "refs/tags/v$v" | cut -f1)
+            if [ "$draft" = "false" ] && gh release view "v$v" --json assets -q '.assets[].name' | grep -qx latest.yml \
+              && [ -n "$tag" ] && git merge-base --is-ancestor "$tag" HEAD 2>/dev/null; then
+              echo "v$v zaten eksiksiz yayında; derleme atlandı."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "v$v yarım kalmış ya da etiketi main geçmişinde yok; silinip baştan kuruluyor."
+            gh release delete "v$v" --yes --cleanup-tag
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Taslak sürüm aç
+        if: steps.v.outputs.skip != 'true'
+        shell: bash
+        run: |
+          v=${{ steps.v.outputs.version }}
+          notes=".github/notlar/v$v.md"
+          if [ -f "$notes" ]; then set -- --notes-file "$notes"; else set -- --generate-notes; fi
+          gh release create "v$v" --draft --title "Ahtapot $v" --target "$GITHUB_SHA" "$@"
+
+      - if: steps.v.outputs.skip != 'true'
+        run: npm ci
+      - if: steps.v.outputs.skip != 'true'
+        run: npm run build
+      - name: Derle ve yükle
+        if: steps.v.outputs.skip != 'true'
+        run: npx electron-builder --win --x64 --publish always
+
+      - name: Yayımla
+        if: steps.v.outputs.skip != 'true'
+        shell: bash
+        run: |
+          v=${{ steps.v.outputs.version }}
+          names=$(gh release view "v$v" --json assets -q '.assets[].name')
+          for f in "Ahtapot-Kurulum-$v.exe" "Ahtapot-Tasinabilir-$v.exe" latest.yml; do
+            echo "$names" | grep -qx "$f" || { echo "$f yüklenmemiş; sürüm taslak bırakıldı."; exit 1; }
+          done
+          gh release edit "v$v" --draft=false --latest

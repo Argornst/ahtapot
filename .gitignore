@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+.DS_Store
+# Derleme sırasında üretilir (scripts/collect-licenses.mjs)
+licenses/

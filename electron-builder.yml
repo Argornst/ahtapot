@@ -1,0 +1,64 @@
+appId: com.adil.mandal
+productName: Ahtapot
+copyright: Copyright © 2026 Adil
+electronLanguages: [tr, en-US]
+compression: maximum
+# Sürümler GitHub Releases'tan dağıtılır; kurulu uygulamalar güncellemeyi buradan alır.
+publish:
+  provider: github
+  owner: Argornst
+  repo: ahtapot
+  releaseType: draft
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - dist-electron/**
+  - assets/**
+  - package.json
+  # koffi ve sharp'ın yalnızca Windows x64 ikilileri gerekiyor
+  - '!node_modules/@koromix/koffi-linux-*/**'
+  - '!node_modules/@koromix/koffi-darwin-*/**'
+  - '!node_modules/@img/sharp-linux*/**'
+  - '!node_modules/@img/sharp-libvips-linux*/**'
+  - '!node_modules/@img/sharp-darwin*/**'
+  - '!node_modules/@img/sharp-libvips-darwin*/**'
+  - '!node_modules/@img/sharp-wasm32/**'
+  - '!node_modules/@emnapi/**'
+  - '!node_modules/sharp/src/**'
+  - '!node_modules/sharp/install/**'
+# Yerel modüller (.node) ve yanındaki DLL'ler asar dışında kalmalı
+asarUnpack:
+  - node_modules/@koromix/**
+  - node_modules/@img/**
+extraResources:
+  - from: resources/ocr.ps1
+    to: ocr.ps1
+  - from: licenses
+    to: licenses
+  - from: LICENSE
+    to: LICENSE.txt
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: build/icon.ico
+  executableName: Ahtapot
+nsis:
+  oneClick: true
+  perMachine: false
+  runAfterFinish: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: Ahtapot
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+  # PDF'ler için Gezgin sağ tık menüsü ve "Birlikte aç" kaydı
+  include: build/installer.nsh
+  artifactName: Ahtapot-Kurulum-${version}.${ext}
+portable:
+  artifactName: Ahtapot-Tasinabilir-${version}.${ext}

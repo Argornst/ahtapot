@@ -1,0 +1,258 @@
+html,
+body,
+#root {
+  background: #0b1713;
+  color: #e6f2ed;
+}
+
+.ed-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-loading,
+.ed-error {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: #9bb5aa;
+}
+
+/* Üst çubuk */
+.ed-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  background: #12221c;
+  border-bottom: 1px solid #1c3029;
+  flex-wrap: wrap;
+}
+.ed-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ed-actions {
+  margin-left: auto;
+}
+
+.ed-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid #2a4137;
+  cursor: pointer;
+}
+.ed-swatch.on {
+  outline: 2px solid #0c8f61;
+  outline-offset: 2px;
+}
+
+.ed-size {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.ed-size span {
+  display: block;
+  border-radius: 999px;
+  background: #cfdcd6;
+}
+.ed-size:hover {
+  background: #1a2e27;
+}
+.ed-size.on {
+  background: #1f342c;
+  border-color: #375246;
+}
+
+.ed-icon,
+.ed-tool {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #cfdcd6;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.ed-icon:hover:not(:disabled),
+.ed-tool:hover {
+  background: #1a2e27;
+}
+.ed-icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ed-zoom {
+  min-width: 52px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #cfdcd6;
+  background: transparent;
+  border: 1px solid #243a31;
+  cursor: pointer;
+}
+
+.ed-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e6f2ed;
+  background: #1a2e27;
+  border: 1px solid #2a4137;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ed-btn:hover:not(:disabled) {
+  background: #23392f;
+}
+.ed-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ed-btn.ghost {
+  background: transparent;
+}
+.ed-btn.ghost.on {
+  border-color: #0c8f61;
+  color: #b8ecd6;
+}
+.ed-btn.primary {
+  background: #0c8f61;
+  border-color: #0a7a53;
+  color: white;
+  padding: 0 18px;
+}
+.ed-btn.primary:hover:not(:disabled) {
+  background: #14a873;
+}
+
+/* Gövde */
+.ed-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.ed-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
+  background: #12221c;
+  border-right: 1px solid #1c3029;
+}
+.ed-tool {
+  width: 38px;
+  height: 38px;
+}
+.ed-tool.on {
+  color: white;
+  background: #0c8f61;
+}
+
+.ed-canvas-wrap {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  display: flex;
+  padding: 24px;
+  background-color: #0b1713;
+  background-image:
+    linear-gradient(45deg, #0f1d18 25%, transparent 25%),
+    linear-gradient(-45deg, #0f1d18 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #0f1d18 75%),
+    linear-gradient(-45deg, transparent 75%, #0f1d18 75%);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+}
+
+.ed-stage {
+  position: relative;
+  margin: auto;
+  flex-shrink: 0;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.55);
+}
+.ed-stage canvas {
+  display: block;
+  touch-action: none;
+}
+
+.ed-text {
+  position: absolute;
+  padding: 0 0 0 2px;
+  margin: 0;
+  border: 1.5px dashed #2fc48b;
+  border-radius: 3px;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.08);
+  font-weight: 650;
+  white-space: pre;
+  caret-color: #2fc48b;
+  text-shadow:
+    0 0 2px rgb(255 255 255 / 0.9),
+    0 0 1px rgb(255 255 255 / 0.9);
+}
+
+.ed-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 14px;
+  font-size: 11.5px;
+  color: #9bb5aa;
+  background: #12221c;
+  border-top: 1px solid #1c3029;
+  font-variant-numeric: tabular-nums;
+}
+.ed-hint {
+  color: #86a397;
+}
+
+.ed-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 44px;
+  translate: -50% 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  background: #15803d;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  animation: ed-toast-in 160ms ease;
+}
+.ed-toast.bad {
+  background: #b91c1c;
+}
+@keyframes ed-toast-in {
+  from {
+    opacity: 0;
+    translate: -50% 8px;
+  }
+}
